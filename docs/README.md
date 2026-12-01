@@ -9,6 +9,7 @@ Map of the docs folder.
 - `guides/development-guide-baby.md` — step-by-step developer walkthrough.
 - `guides/VERCEL_DEPLOY.md` — deploy to Vercel (environment variables, demo logins, storage caveats).
 - `plans/PRODUCTION_REBUILD_PLAN.md` — the active roadmap.
+- `ca3/README.md` — how the CA3 report and screenshots were generated.
 
 ## Folders
 
@@ -21,6 +22,7 @@ Map of the docs folder.
 | `archive/` | Superseded master plan, phases 1–6, TODO checklist, decision log, old plans. |
 | `audit/` | Historical project audit report (HTML + JSON). |
 | `ca2/` | CA2 report artifacts and generated assets. |
+| `ca3/` | CA3 report (PDF + HTML), architecture diagrams and live screenshots. |
 
 ## Project docs
 

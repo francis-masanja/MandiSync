@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>MandiSync — CA3 Presentation</title>
+<style>
+@page { size: 13.333in 7.5in; margin: 0; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: "Times New Roman", "Liberation Serif", serif; color: #111; background: #fff; }
+.slide { width: 13.333in; height: 7.5in; padding: 0.72in 0.72in 0.55in; position: relative; background: #fff; page-break-after: always; break-after: page; overflow: hidden; }
+.slide:last-child { page-break-after: auto; }
+.slide.tint { background: radial-gradient(circle at 100% 100%, rgba(var(--c), .16) 0%, rgba(var(--c), .05) 36%, rgba(255,255,255,0) 68%), #fff; }
+.slide.divider { background: radial-gradient(circle at 100% 100%, rgba(var(--c), .62) 0%, rgba(var(--c), .20) 40%, rgba(255,255,255,0) 74%), #fff; }
+.slide.divider:before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 0.16in; background: rgb(var(--c)); }
+.divider-body { position: absolute; left: 0.95in; top: 1.85in; width: 9.6in; }
+.welcome { margin: 0 0 0.12in; font-size: 16pt; font-weight: 700; letter-spacing: .24em; color: rgb(var(--c)); }
+.role { margin: 0 0 0.55in; font-size: 43pt; font-weight: 700; line-height: 1.05; color: rgb(var(--c)); max-width: 9.4in; }
+.presented-by { margin: 0 0 0.06in; font-size: 14pt; color: #555; }
+.presenter-name { margin: 0; font-size: 25pt; font-weight: 700; color: #111; }
+.logo { position: absolute; top: 0.06in; right: 0.16in; width: 2.68in; height: 1.33in; object-fit: fill; }
+.pageno { position: absolute; right: 0.45in; bottom: 0.28in; font-size: 10pt; color: #555; }
+.slide-title { margin: 0; font-size: 25pt; font-weight: 700; letter-spacing: .01em; color: #111; width: 9.4in; }
+.slide-title.long { font-size: 22pt; }
+.slide-title.xlong { font-size: 19.5pt; }
+.rule { height: 1px; background: #bfbfbf; margin: 0.10in 0 0.26in; width: 12.0in; }
+.bullets { margin: 0; padding-left: 0.28in; }
+.bullets li { font-size: 17pt; line-height: 1.32; margin-bottom: 0.12in; }
+.bullets.wide { width: 12.0in; }
+.bullets.col-list li { font-size: 14pt; line-height: 1.28; margin-bottom: 0.075in; }
+.bullets.split-list { width: 5.55in; }
+.bullets.split-list li { font-size: 15.5pt; line-height: 1.3; margin-bottom: 0.11in; }
+.bullets.stats-list { width: 5.7in; }
+.bullets.stats-list li { font-size: 14pt; line-height: 1.28; margin-bottom: 0.07in; }
+.two { display: flex; gap: 0.55in; }
+.col { flex: 1; }
+.col h3 { margin: 0 0 0.10in; font-size: 16pt; color: #1f4d38; }
+.outline-list { margin: 0.05in 0 0; padding-left: 0.30in; columns: 1; }
+.outline-list li { font-size: 16pt; line-height: 1.45; margin-bottom: 0.02in; }
+.titlebox { position: absolute; top: 1.20in; left: 1.09in; width: 11.0in; text-align: center; }
+.project { font-size: 30pt; margin: 0; }
+.on { font-size: 30pt; margin: 0.02in 0; }
+.project-title { font-size: 23pt; font-weight: 700; margin: 0.04in 0 0; line-height: 1.25; }
+.presented { position: absolute; left: 0.55in; top: 4.90in; width: 5.6in; }
+.supervision { position: absolute; left: 8.15in; top: 4.90in; width: 4.4in; }
+.label { font-size: 12pt; font-weight: 700; margin: 0 0 0.06in; }
+.presenter { font-size: 10.5pt; margin: 0 0 0.02in; }
+.sup-name { font-size: 12pt; font-weight: 700; margin: 0 0 0.06in; }
+.session { font-size: 10.5pt; margin: 0; }
+.url { position: absolute; left: 0.55in; bottom: 0.58in; font-size: 8.5pt; color: #555; margin: 0; }
+.url.second { bottom: 0.36in; }
+.url.center { position: static; text-align: center; margin-top: 0.28in; }
+.img-wrap { background: #fff; border: 1px solid #d5d5d5; padding: 0.06in; display: flex; align-items: center; justify-content: center; flex-direction: column; }
+.img-wrap img { max-width: 100%; max-height: 100%; display: block; }
+.img-wrap.full { height: 4.72in; width: 11.9in; }
+.img-wrap.side { width: 6.35in; height: 4.72in; }
+.img-wrap.stats-side { flex: 1; height: 4.6in; }
+.split { display: flex; gap: 0.35in; align-items: flex-start; }
+.split .img-wrap.side { margin-top: 0.02in; }
+.caption { font-size: 10pt; font-style: italic; color: #555; margin: 0.06in 0 0; text-align: center; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 12.5pt; margin-top: 0.05in; }
+.tbl th { background: #edf3ee; color: #1f4d38; text-align: left; padding: 0.08in 0.09in; border: 1px solid #cfddd2; font-size: 11.5pt; }
+.tbl td { padding: 0.075in 0.09in; border: 1px solid #d8d8d8; vertical-align: top; line-height: 1.25; }
+.stats-layout { display: flex; gap: 0.35in; align-items: flex-start; }
+.stats-left { width: 5.6in; flex: none; }
+.stat-row { display: flex; gap: 0.10in; margin-top: 0.18in; }
+.stat { background: #edf3ee; border: 1px solid #cfddd2; padding: 0.08in 0.06in; text-align: center; flex: 1; }
+.stat b { display: block; font-size: 16pt; color: #1f4d38; }
+.stat span { font-size: 8.5pt; color: #555; }
+.note { margin-top: 0.14in; font-size: 11pt; font-style: italic; color: #555; }
+.conclusion { margin-top: 0.22in; text-align: center; font-style: italic; font-size: 14pt; color: #1f4d38; }
+.closing { text-align: center; padding-top: 1.55in; }
+.thank { font-size: 44pt; font-weight: 700; margin: 0 0 0.18in; }
+.questions { font-size: 18pt; color: #555; margin: 0 0 0.55in; }
+.close-url { font-size: 12pt; color: #333; margin: 0.08in 0; }
+</style></head><body><section class="slide"><img class="logo" src="assets/template-logo.jpg" alt="Lovely Professional University"><span class="pageno">1</span>
+<div class="titlebox">
+  <p class="project">A PROJECT</p>
+  <p class="on">on</p>
+  <p class="project-title">&ldquo;MandiSync: An IoT-Enabled Mandi Queue and Weighbridge Management System&rdquo;</p>
+</div>
+<div class="presented">
+  <p class="label">Presented By</p>
+  <p class="presenter">Francis Masanja - 12529273</p><p class="presenter">Minza Aron - 12529800</p><p class="presenter">Amro - 12530529</p><p class="presenter">Omer - 12530473</p><p class="presenter">Vikie - 12524596</p>
+</div>
+<div class="supervision">
+  <p class="label">Under the Supervision of</p>
+  <p class="sup-name">Dr. Gaurav Kumar</p>
+  <p class="session">Aug – Dec 2026</p>
+</div>
+<p class="url">https://mandi-sync-ten.vercel.app</p>
+<p class="url second">https://github.com/francis-masanja/MandiSync</p>
+</section><section class="slide"><img class="logo" src="assets/template-logo.jpg" alt="Lovely Professional University"><span class="pageno">2</span><h2 class="slide-title">OUTLINE</h2><div class="rule"></div><ul class="outline-list"><li>Problem Statement</li><li>Existing System</li><li>Proposed System</li><li>Project Objectives</li><li>Scope of the Project</li><li>Technology Stack Used</li><li>System Architecture</li><li>Methodology / Workflow</li><li>Modules Description</li><li>UI Design and Screenshots</li><li>Security and Validation</li><li>Implementation Details</li><li>Database Design</li><li>Testing and Validation</li><li>Results and Outputs</li><li>Limitations and Future Work</li><li>Team and Conclusion</li></ul></section><section class="slide divider" style="--c:29,78,216"><img class="logo" src="assets/template-logo.jpg" alt="Lovely Professional University"><span class="pageno">3</span>
+<div class="divider-body">
+  <p class="welcome">WELCOME TO</p>
+  <p class="role">INTRODUCTION &amp; ARCHITECTURE</p>
+  <p class="presented-by">Presented by</p>
+  <p class="presenter-name">Francis Masanja</p>
+</div></section><section class="slide tint" style="--c:29,78,216"><img class="logo" src="assets/template-logo.jpg" alt="Lovely Professional University"><span class="pageno">4</span><h2 class="slide-title">PROBLEM STATEMENT</h2><div class="rule"></div><ul class="bullets wide"><li>Farmers travel to a mandi without knowing the queue length or the remaining daily quota.</li><li>Gate staff check arrivals by hand, and paper slips are copied into registers.</li><li>Weighbridge readings are retyped, so one booking appears in several places.</li><li>Farmers, gate operators and managers each rely on a separate view of the same visit.</li><li>The result is long queues, wasted trips, typing errors and weak settlement records.</li></ul></section><section class="slide tint" style="--c:29,78,216"><img class="logo" src="assets/template-logo.jpg" alt="Lovely Professional University"><span class="pageno">5</span><h2 class="slide-title">EXISTING SYSTEM VS PROPOSED SYSTEM</h2><div class="rule"></div>
+<div class="two">
+  <div class="col">
+    <h3>Existing system</h3>
+    <ul class="bullets col-list"><li>Physical queues and phone calls</li><li>Paper gate slips and manual registers</li><li>Weights copied from the scale display</li><li>No shared live queue</li><li>Payout calculated later by hand</li></ul>
+  </div>
+  <div class="col">
+    <h3>MandiSync</h3>
+    <ul class="bullets col-list"><li>One-hour slot booked in advance</li><li>Signed QR pass or RFID at the gate</li><li>Gross and tare posted by the scale node</li><li>One live ledger for every role</li><li>Net weight and payout calculated by the server</li></ul>
+  </div>
+</div></section><section class="slide tint" style="--c:29,78,216"><img class="logo" src="assets/template-logo.jpg" alt="Lovely Professional University"><span class="pageno">6</span><h2 class="slide-title">PROJECT OBJECTIVES</h2><div class="rule"></div><ul class="bullets wide"><li>Give farmers a portal to find nearby mandis, compare quota and reserve a one-hour slot.</li><li>Verify gate entry with a UHF RFID tag or an HMAC-signed QR pass.</li><li>Read gross and tare from an HX711 scale and compute net weight and payout.</li><li>Display one live queue for waiting, gate-verified, weighing and completed vehicles.</li><li>Harden the prototype with JWT sessions, RBAC, Zod validation, rate limits and Turso.</li></ul></section><section class="slide tint" style="--c:29,78,216"><img class="logo" src="assets/template-logo.jpg" alt="Lovely Professional University"><span class="pageno">7</span><h2 class="slide-title">SCOPE OF THE PROJECT</h2><div class="rule"></div>
+<div class="two">
+  <div class="col">
+    <h3>Included in this build</h3>
+    <ul class="bullets col-list"><li>Farmer signup, login and five-step booking wizard</li><li>Server-fed My bookings list and signed QR pass</li><li>RFID and QR gate desk with camera scanner</li><li>Weighbridge API and live queue ledger</li><li>Admin overview, settings, light/dark theme and logs</li><li>Prisma schema, Turso path and ESP32 firmware tree</li></ul>
+  </div>
+  <div class="col">
+    <h3>Not included yet</h3>
+    <ul class="bullets col-list"><li>Real payment settlement or e-NAM integration</li><li>SMS/OTP onboarding and device provisioning</li><li>Server-enforced HMAC for ESP32 requests</li><li>Offline IndexedDB pass cache and live receipt</li><li>Automated unit, integration and E2E tests</li></ul>
+  </div>
+</div></section><section class="slide tint" style="--c:29,78,216"><img class="logo" src="assets/template-logo.jpg" alt="Lovely Professional University"><span class="pageno">8</span><h2 class="slide-title">TECHNOLOGY STACK USED</h2><div class="rule"></div><table class="tbl"><colgroup><col style="width:17.00%"><col style="width:29.00%"><col style="width:54.00%"></colgroup><thead><tr><th>Layer</th><th>Technology</th><th>Why</th></tr></thead><tbody><tr><td>Application</td><td>Next.js 16 App Router</td><td>UI and API in one TypeScript project</td></tr><tr><td>UI</td><td>React 19, TypeScript 5.9</td><td>Typed components and server/client boundaries</td></tr><tr><td>Styling</td><td>Tailwind CSS 4</td><td>Pure Clay design tokens and responsive layout</td></tr><tr><td>Auth</td><td>NextAuth 4, bcryptjs</td><td>JWT sessions and hashed passwords</td></tr><tr><td>Validation</td><td>Zod 4</td><td>Signup, telemetry and query schemas</td></tr><tr><td>Data</td><td>Prisma 7 + libSQL</td><td>SQLite locally, Turso when hosted</td></tr><tr><td>Gate pass</td><td>node:crypto, jsQR</td><td>HMAC-signed QR and camera decoding</td></tr><tr><td>Hardware</td><td>ESP32, HX711, LittleFS</td><td>Gate reader and load-cell scale nodes</td></tr></tbody></table></section><section class="slide tint" style="--c:29,78,216"><img class="logo" src="assets/template-logo.jpg" alt="Lovely Professional University"><span class="pageno">9</span><h2 class="slide-title">SYSTEM ARCHITECTURE</h2><div class="rule"></div><div class="img-wrap full"><img src="assets/diagrams/architecture.png" alt=""><p class="caption">Browsers use Next.js; devices call the telemetry API; Prisma is the single data access layer.</p></div></section><section class="slide tint" style="--c:29,78,216"><img class="logo" src="assets/template-logo.jpg" alt="Lovely Professional University"><span class="pageno">10</span><h2 class="slide-title">METHODOLOGY / WORKFLOW</h2><div class="rule"></div><div class="img-wrap full"><img src="assets/diagrams/workflow.png" alt=""><p class="caption">Booking → gate → weighing → completion, with a LittleFS buffer for offline devices.</p></div></section><section class="slide divider" style="--c:124,58,237"><img class="logo" src="assets/template-logo.jpg" alt="Lovely Professional University"><span class="pageno">11</span>
+<div class="divider-body">
+  <p class="welcome">WELCOME TO</p>
+  <p class="role">USER INTERFACE</p>
+  <p class="presented-by">Presented by</p>
+  <p class="presenter-name">Minza Aron</p>
+</div></section><section class="slide tint" style="--c:124,58,237"><img class="logo" src="assets/template-logo.jpg" alt="Lovely Professional University"><span class="pageno">12</span><h2 class="slide-title">MODULES DESCRIPTION</h2><div class="rule"></div><table class="tbl"><colgroup><col style="width:26.00%"><col style="width:74.00%"></colgroup><thead><tr><th>Module</th><th>Responsibility</th></tr></thead><tbody><tr><td>Farmer Portal</td><td>GPS, mandi quota, crop, slot, signed QR pass and certificate.</td></tr><tr><td>Gate Desk</td><td>RFID, QR token or camera scan; barrier decision and arrival time.</td></tr><tr><td>Weighbridge Ingest</td><td>GROSS and TARE; net weight and payout calculation.</td></tr><tr><td>Queue Ledger</td><td>Waiting, verified, weighing and completed loads in one table.</td></tr><tr><td>Auth &amp; Admin</td><td>JWT sessions, RBAC, network overview, settings and logs.</td></tr><tr><td>Hardware Ingest</td><td>ESP32 gate/scale packets, including LittleFS batch sync.</td></tr></tbody></table></section><section class="slide tint" style="--c:124,58,237"><img class="logo" src="assets/template-logo.jpg" alt="Lovely Professional University"><span class="pageno">13</span><h2 class="slide-title">UI DESIGN AND SCREENSHOTS — FARMER</h2><div class="rule"></div>
+<div class="split">
+  <ul class="bullets split-list"><li>Five-step wizard: GPS, mandi quota, slot, pass and certificate.</li><li>My bookings lists every pass with status, weight and payout.</li><li>The server signs the QR token; the farmer just shows it at the gate.</li></ul>
+  <div class="img-wrap side"><img src="assets/slides/farmer-pass.png" alt=""><p class="caption">Farmer portal: signed QR gate pass.</p></div>
+</div></section><section class="slide tint" style="--c:124,58,237"><img class="logo" src="assets/template-logo.jpg" alt="Lovely Professional University"><span class="pageno">14</span><h2 class="slide-title xlong">UI DESIGN AND SCREENSHOTS — GATE AND QUEUE</h2><div class="rule"></div>
+<div class="split">
+  <ul class="bullets split-list"><li>Gate desk: RFID panel, signed-QR field, camera scanner and issued passes.</li><li>A valid pass raises the barrier and sets the booking to GATE_VERIFIED.</li><li>Queue ledger: gross, tare, net and payout on one row.</li></ul>
+  <div class="img-wrap side"><img src="assets/slides/gate-open.png" alt=""><p class="caption">Gate desk after a signed QR pass is verified.</p></div>
+</div></section><section class="slide divider" style="--c:21,128,61"><img class="logo" src="assets/template-logo.jpg" alt="Lovely Professional University"><span class="pageno">15</span>
+<div class="divider-body">
+  <p class="welcome">WELCOME TO</p>
+  <p class="role">SECURITY &amp; IMPLEMENTATION</p>
+  <p class="presented-by">Presented by</p>
+  <p class="presenter-name">Amro</p>
+</div></section><section class="slide tint" style="--c:21,128,61"><img class="logo" src="assets/template-logo.jpg" alt="Lovely Professional University"><span class="pageno">16</span><h2 class="slide-title">SECURITY AND VALIDATION</h2><div class="rule"></div><ul class="bullets wide"><li>Signed gate pass: HMAC-SHA256 over booking, farmer, slot and issue time.</li><li>Sessions: NextAuth JWT, bcrypt hashes and a role map in the proxy.</li><li>Input validation: Zod schemas plus explicit coordinate and field checks.</li><li>Rate limits: 5/min for signup and login, 100/min per IP and 50/min per device.</li><li>Still open: device-request HMAC and a physical camera test.</li></ul></section><section class="slide tint" style="--c:21,128,61"><img class="logo" src="assets/template-logo.jpg" alt="Lovely Professional University"><span class="pageno">17</span><h2 class="slide-title long">IMPLEMENTATION DETAILS — SIGNED QR PASS</h2><div class="rule"></div>
+<div class="split">
+  <ul class="bullets split-list"><li>Token: MANDISYNC1.&lt;base64 payload&gt;.&lt;base64 HMAC&gt;.</li><li>Claims bind booking id, farmer id, slot id and issue time.</li><li>The server recomputes the HMAC and uses timingSafeEqual.</li><li>The booking, farmer and slot must still match before the barrier opens.</li></ul>
+  <div class="img-wrap side"><img src="assets/screenshots/09-farmer-4-pass.png" alt=""><p class="caption">The QR is a signed capability, not a guessable booking id.</p></div>
+</div></section><section class="slide divider" style="--c:139,94,60"><img class="logo" src="assets/template-logo.jpg" alt="Lovely Professional University"><span class="pageno">18</span>
+<div class="divider-body">
+  <p class="welcome">WELCOME TO</p>
+  <p class="role">DATABASE &amp; TESTING</p>
+  <p class="presented-by">Presented by</p>
+  <p class="presenter-name">Vikie</p>
+</div></section><section class="slide tint" style="--c:139,94,60"><img class="logo" src="assets/template-logo.jpg" alt="Lovely Professional University"><span class="pageno">19</span><h2 class="slide-title">DATABASE DESIGN</h2><div class="rule"></div><table class="tbl"><colgroup><col style="width:15.69%"><col style="width:56.86%"><col style="width:27.45%"></colgroup><thead><tr><th>Table</th><th>Key fields</th><th>Relationship</th></tr></thead><tbody><tr><td>User</td><td>id, name, email (unique), passwordHash, role</td><td>1 → many bookings/tasks</td></tr><tr><td>Mandi</td><td>id, name, location, lat/lon, daily quota</td><td>1 → many slots/bookings</td></tr><tr><td>Slot</td><td>id, mandiId, start/end, isBooked</td><td>1 → 0..1 booking</td></tr><tr><td>Booking</td><td>farmerId, mandiId, slotId (unique), crop, weights, status</td><td>1 → many telemetry</td></tr><tr><td>Telemetry</td><td>bookingId, rfidTag, type, weightKg, deviceId</td><td>belongs to booking</td></tr><tr><td>Task</td><td>assigneeId, bookingId?, description, dueAt</td><td>user and booking links</td></tr></tbody></table></section><section class="slide tint" style="--c:139,94,60"><img class="logo" src="assets/template-logo.jpg" alt="Lovely Professional University"><span class="pageno">20</span><h2 class="slide-title">TESTING AND VALIDATION</h2><div class="rule"></div>
+<div class="stats-layout">
+  <div class="stats-left">
+    <ul class="bullets stats-list"><li>20 manual cases against the running build and a real SQLite file.</li><li>Login and role isolation checked for farmer, operator and admin.</li><li>Gate accept, reject, RFID and tampered QR tested.</li><li>Booking validation, queue, admin, mobile, dark theme and logs checked.</li></ul>
+    <div class="stat-row"><div class="stat"><b>19</b><span>passed</span></div><div class="stat"><b>1</b><span>known failure</span></div></div>
+    <p class="note">T18 fails by design: the repository has no automated test runner yet.</p>
+  </div>
+  
+</div></section><section class="slide divider" style="--c:185,28,28"><img class="logo" src="assets/template-logo.jpg" alt="Lovely Professional University"><span class="pageno">21</span>
+<div class="divider-body">
+  <p class="welcome">WELCOME TO</p>
+  <p class="role">RESULTS &amp; CONCLUSION</p>
+  <p class="presented-by">Presented by</p>
+  <p class="presenter-name">Omer</p>
+</div></section><section class="slide tint" style="--c:185,28,28"><img class="logo" src="assets/template-logo.jpg" alt="Lovely Professional University"><span class="pageno">22</span><h2 class="slide-title">RESULTS AND OUTPUTS</h2><div class="rule"></div>
+<div class="stats-layout">
+  <div class="stats-left">
+    <ul class="bullets stats-list"><li>One booking completed from slot to payout.</li><li>Signed QR verified, barrier raised, status GATE_VERIFIED.</li><li>Scale node posted 6,450 kg gross and 3,950 kg tare.</li><li>Server computed 2,500 kg net and ₹56,875 payout.</li></ul>
+    <div class="stat-row"><div class="stat"><b>6,450</b><span>gross kg</span></div><div class="stat"><b>3,950</b><span>tare kg</span></div><div class="stat"><b>2,500</b><span>net kg</span></div><div class="stat"><b>₹56,875</b><span>payout</span></div></div>
+    
+  </div>
+  <div class="img-wrap stats-side"><img src="assets/slides/queue.png" alt=""></div>
+</div></section><section class="slide tint" style="--c:185,28,28"><img class="logo" src="assets/template-logo.jpg" alt="Lovely Professional University"><span class="pageno">23</span><h2 class="slide-title">LIMITATIONS AND FUTURE WORK</h2><div class="rule"></div>
+<div class="two">
+  <div class="col">
+    <h3>Open now</h3>
+    <ul class="bullets col-list"><li>ESP32 device HMAC is specified but not enforced.</li><li>Telemetry routes do not write the Telemetry table yet.</li><li>Screen 5 shows sample weights, not the live receipt.</li><li>Camera scanner not tested on a physical phone.</li><li>No automated unit or end-to-end suite.</li></ul>
+  </div>
+  <div class="col">
+    <h3>Next steps</h3>
+    <ul class="bullets col-list"><li>Device signatures, heartbeat and provisioning.</li><li>Vitest + Playwright and a CI pipeline.</li><li>Live receipt route and telemetry logging.</li><li>Database-only users and password reset.</li><li>Offline IndexedDB pass cache and distributed rate limits.</li></ul>
+  </div>
+</div></section><section class="slide tint" style="--c:185,28,28"><img class="logo" src="assets/template-logo.jpg" alt="Lovely Professional University"><span class="pageno">24</span><h2 class="slide-title">TEAM AND CONCLUSION</h2><div class="rule"></div><table class="tbl"><colgroup><col style="width:21.30%"><col style="width:13.89%"><col style="width:64.81%"></colgroup><thead><tr><th>Member</th><th>Registration</th><th>Main contribution</th></tr></thead><tbody><tr><td>Francis Masanja</td><td>12529273</td><td>Hardware, signed gate pass, QR scanner, deployment, report</td></tr><tr><td>Minza Aron</td><td>12529800</td><td>Landing page, farmer wizard, Pure Clay UI, themes</td></tr><tr><td>Amro</td><td>12530529</td><td>NextAuth, RBAC, proxy, CSP, rate limiting, validation</td></tr><tr><td>Omer</td><td>12530473</td><td>Booking, gate, weighbridge and batch-sync APIs</td></tr><tr><td>Vikie</td><td>12524596</td><td>Prisma schema, migrations, seeds, docs, test checklist</td></tr></tbody></table><p class="conclusion">One record follows each load from the farmer's slot to the gate, the weighbridge and the payout.</p><p class="url center">https://mandi-sync-ten.vercel.app &nbsp;·&nbsp; https://github.com/francis-masanja/MandiSync</p></section><section class="slide"><img class="logo" src="assets/template-logo.jpg" alt="Lovely Professional University"><span class="pageno">25</span>
+<div class="closing">
+  <p class="thank">THANK YOU</p>
+  <p class="questions">Questions welcome.</p>
+  <p class="close-url">https://mandi-sync-ten.vercel.app</p>
+  <p class="close-url">https://github.com/francis-masanja/MandiSync</p>
+</div></section></body></html>
